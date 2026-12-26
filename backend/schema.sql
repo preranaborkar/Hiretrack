@@ -14,12 +14,13 @@ create table IF NOT EXISTS users(
 
 CREATE TABLE IF NOT EXISTS jobs (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id varchar(100),
+  recruiter_id INT NOT NULL,
+  title VARCHAR(100) NOT NULL,
   company_name VARCHAR(100) NOT NULL,
-  role VARCHAR(100) NOT NULL,
-  status ENUM('Applied', 'Interview', 'Selected', 'Rejected') NOT NULL DEFAULT 'Applied',
-  job_link varchar(255),
-  description text,
-  applied_date DATE NOT NULL
+  location VARCHAR(100) NOT NULL,
+  salary VARCHAR(100),
+  description TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (recruiter_id) REFERENCES users(id) ON DELETE CASCADE
 );
 

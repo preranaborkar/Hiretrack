@@ -18,4 +18,15 @@ function protect(req, res, next) {
   }
 }
 
-module.exports = { protect };
+function requireRole(...roles) {
+  return (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res
+        .status(403)
+        .json({ error: 'Access denied. Only authorized roles can perform this action.' });
+    }
+    next();
+  };
+}
+
+module.exports = { protect, requireRole };
