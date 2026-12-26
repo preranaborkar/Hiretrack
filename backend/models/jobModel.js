@@ -37,4 +37,22 @@ async function getJobById(id) {
   return rows[0];
 }
 
-module.exports = { createJob, getAllJobs, getJobById };
+async function updateJob(
+  id,
+  { title, company_name, location, salary, description }
+) {
+  const [result] = await db.query(
+    `UPDATE jobs
+     SET title = ?, company_name = ?, location = ?, salary = ?, description = ?
+     WHERE id = ?`,
+    [title, company_name, location, salary, description, id]
+  );
+  return result.affectedRows;
+}
+
+async function deleteJob(id) {
+  const [result] = await db.query('DELETE FROM jobs WHERE id = ?', [id]);
+  return result.affectedRows;
+}
+
+module.exports = { createJob, getAllJobs, getJobById, updateJob, deleteJob };
